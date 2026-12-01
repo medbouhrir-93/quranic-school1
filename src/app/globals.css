@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --color-forest-950: #102e25;
+  --color-forest-900: #153b2e;
+  --color-forest-800: #1c4c3a;
+  --color-forest-700: #276249;
+  --color-forest-600: #34795b;
+  --color-sage-100: #e8efe8;
+  --color-cream-50: #fbfaf6;
+  --color-cream-100: #f4f1e8;
+  --color-gold-500: #c8923e;
+  --color-gold-300: #e5c88d;
+}
+
+:root { --ink: #18352c; --muted: #6f7c74; --line: #e4e7df; --paper: #fbfaf6; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+::selection { background: #d9e6d9; color: #153b2e; }
+:focus-visible { outline: 3px solid rgba(200,146,62,.35); outline-offset: 2px; }
+
+.font-display { font-family: var(--font-display); }
+.text-balance { text-wrap: balance; }
+.glass { background: rgba(255,255,255,.78); backdrop-filter: blur(18px); }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 1px 1px rgba(20,50,40,.02), 0 10px 35px rgba(20,50,40,.025); }
+.card-flat { background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.input { width: 100%; border: 1px solid #dce2da; border-radius: 11px; background: #fff; padding: 10px 12px; color: #18352c; transition: border-color .2s, box-shadow .2s; }
+.input:hover { border-color: #bdcbbf; }
+.input:focus { border-color: #4f8168; box-shadow: 0 0 0 3px rgba(79,129,104,.1); outline: none; }
+.input::placeholder { color: #9ca69f; }
+.label { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 650; color: #52665c; }
+.scroll-thin { scrollbar-width: thin; scrollbar-color: #ccd5cc transparent; }
+.arabic { font-family: "Traditional Arabic", "Noto Naskh Arabic", "Amiri", serif; direction: rtl; }
+
+.login-grid {
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+.journey-orbit { animation: orbit 30s linear infinite; transform-origin: center; }
+.journey-pulse { animation: breathe 4s ease-in-out infinite; }
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes breathe { 0%,100% { opacity: .55; transform: scale(.98); } 50% { opacity: 1; transform: scale(1.02); } }
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+.skeleton { position: relative; overflow: hidden; background: #edf0e9; }
+.skeleton::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent); animation: shimmer 1.5s infinite; }
+
+.progress-ring { transform: rotate(-90deg); }
+.certificate { background: radial-gradient(circle at top right, #f2e4bf, transparent 35%), #fffef9; }
+.certificate-frame { border: 1px solid #b99350; outline: 4px double #d9c28d; outline-offset: -10px; }
+
+@media print {
+  body * { visibility: hidden !important; }
+  .print-area, .print-area * { visibility: visible !important; }
+  .print-area { position: absolute !important; inset: 0 !important; width: 100% !important; box-shadow: none !important; }
+  .no-print { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+/* ───────── Al-Qaïda An-Nourania ───────── */
+.nr-ar { font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", "Geeza Pro", serif; direction: rtl; font-feature-settings: "liga", "calt"; }
+.nr-ui-ar { font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif; }
+@keyframes nr-pop { 0% { transform: scale(.85); opacity: 0; } 60% { transform: scale(1.06); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes nr-shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+@keyframes nr-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(47,108,80,.35); } 50% { box-shadow: 0 0 0 10px rgba(47,108,80,0); } }
+@keyframes nr-fly { 0% { transform: translateX(-12%); } 50% { transform: translateX(12%) translateY(-8px); } 100% { transform: translateX(-12%); } }
+@keyframes nr-break { to { transform: scale(.2) rotate(18deg); opacity: 0; } }
+@keyframes nr-rise { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
+.nr-pop { animation: nr-pop .35s ease-out both; }
+.nr-shake { animation: nr-shake .4s ease-in-out; }
+.nr-pulse { animation: nr-pulse 1.1s ease-in-out infinite; }
+.nr-fly { animation: nr-fly 5s ease-in-out infinite; }
+.nr-break { animation: nr-break .45s ease-in forwards; }
+.nr-rise { animation: nr-rise .3s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .nr-pop, .nr-shake, .nr-pulse, .nr-fly, .nr-break, .nr-rise { animation: none; } }
+@media print { .nr-no-print { display: none !important; } }
+/* Printing a Nourania progress report prints the report only. */
+@media print { body:has(.nr-report) * { visibility: hidden; } .nr-report, .nr-report * { visibility: visible; } .nr-report { position: absolute !important; inset: 0; overflow: visible !important; } }
+
+/* ───────── Arabic interface: readable UI typography, Quranic text keeps its own face ───────── */
+html[lang="ar"] body, .lang-ar { font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; letter-spacing: 0; }
+html[lang="ar"] .font-display, .lang-ar .font-display { font-family: "Noto Naskh Arabic", "Amiri", serif; letter-spacing: 0; }
+.font-arabic { font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; }
+html[lang="ar"] input, html[lang="ar"] textarea, html[lang="ar"] select { text-align: start; }
+html[lang="ar"] input[type="number"], html[lang="ar"] input[type="tel"] { direction: ltr; font-variant-numeric: lining-nums tabular-nums; }

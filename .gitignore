@@ -1,0 +1,26 @@
+node_modules/
+.next/
+.env
+.env.local
+*.log
+
+# V5-6.28 — rapport de diagnostic de lint (local, ne contient aucun code)
+/eslint-report.json
+/lint-diagnostic.txt
+*.tsbuildinfo
+
+# V5-6.44 — ce qui ne va pas sur GitHub
+.env.test
+.env.*.local
+!.env.example
+*.tsbuildinfo
+
+# installateurs binaires du poste client (régénérés par scripts/build_installer_v6.py)
+install_v5_*.py
+!scripts/install_v5_*.py
+
+# sauvegardes et dumps de base
+*.dump
+*.bak
+/archives/
+/pre-v5*.sql

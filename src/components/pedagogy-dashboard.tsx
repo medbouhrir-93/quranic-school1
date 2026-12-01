@@ -1,0 +1,13 @@
+type Row = { name: string; group: string; hifz: number; review: number; tasks: number; completed: number; overdue: number; attendance: string; detail: string };
+export function PedagogyDashboard({ school, rows, exercisesUrl }: { school: string; rows: Row[]; exercisesUrl: string }) {
+ const total = rows.reduce((n, r) => n + r.tasks, 0);
+ const completed = rows.reduce((n, r) => n + r.completed, 0);
+ const overdue = rows.reduce((n, r) => n + r.overdue, 0);
+ const fmt = (n: number) => n.toLocaleString("fr-CA");
+ return <main className="min-h-screen bg-slate-50 p-5 md:p-10 text-slate-900"><div className="mx-auto max-w-6xl space-y-7">
+  <header className="flex flex-wrap items-center justify-between gap-4"><div><p className="text-sm text-emerald-700 font-semibold">{school}</p><h1 className="text-3xl font-bold">Suivi pédagogique</h1><p className="text-sm text-slate-600 mt-1">Données existantes, actualisées à chaque ouverture · Lecture seule</p></div><a href={exercisesUrl} className="rounded-lg bg-emerald-800 px-4 py-3 text-white font-semibold">Attribuer des exercices</a></header>
+  <section className="grid grid-cols-2 md:grid-cols-4 gap-3">{[["Élèves",rows.length],["Exercices",total],["Terminés",completed],["En retard",overdue]].map(([label,value])=><div key={String(label)} className="rounded-xl bg-white p-5 border border-slate-200"><p className="text-sm text-slate-500">{label}</p><p className="text-3xl font-bold mt-2">{fmt(Number(value))}</p></div>)}</section>
+  <div className="overflow-x-auto rounded-xl bg-white border border-slate-200"><table className="w-full text-sm text-left"><thead className="bg-slate-100"><tr>{["Élève","Classe / halaqa","Hifz","Muraja&apos;a","Exercices","Retards","Présence récente","Suivi"].map(h=><th key={h} className="p-3 whitespace-nowrap">{h}</th>)}</tr></thead><tbody>{rows.map((r,i)=><tr key={`${r.group}-${r.name}-${i}`} className="border-t border-slate-100"><td className="p-3 font-semibold">{r.name}</td><td className="p-3">{r.group}</td><td className="p-3">{r.hifz}</td><td className="p-3">{r.review}</td><td className="p-3">{r.completed}/{r.tasks}</td><td className="p-3">{r.overdue ? <span className="font-semibold text-red-700">{r.overdue}</span> : "0"}</td><td className="p-3">{r.attendance}</td><td className="p-3 text-slate-600">{r.detail}</td></tr>)}</tbody></table>{!rows.length&&<p className="p-6 text-slate-500">Aucun élève actif dans vos groupes.</p>}</div>
+  <p className="text-xs text-slate-500">Hifz et Muraja&apos;a représentent des entrées enregistrées, pas un pourcentage de maîtrise. Les retards concernent les exercices non terminés dont l&apos;échéance est dépassée.</p>
+ </div></main>;
+}
